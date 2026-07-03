@@ -81,7 +81,3 @@ model_best.export(format="onnx", dynamic=True)
 ```
 *(Note: Ensure you update the `train7` path to match your latest training run folder).*
 
-## Troubleshooting
-
-*   **ValueError: need at least one array to stack:** This happens during testing if the path provided to `model.predict()` contains no images. Pass the directory path directly (`source="dataset/images/test"`) instead of a globbed list.
-*   **FileNotFoundError for `best.pt`:** Ultralytics automatically increments the output folder name with every training run (e.g., `train`, `train2`, `train3`). Check your `runs/detect/` folder to ensure you are loading from the correct directory before exporting.
